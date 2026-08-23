@@ -1,6 +1,7 @@
 package incus
 
 import (
+	"fmt"
 	"os"
 	"strings"
 	"sync"
@@ -92,6 +93,10 @@ func waitForAgentProgressLabel() string {
 
 func cloudInitProgressLabel() string {
 	return "  └─ waiting for cloud-init: "
+}
+
+func filePushProgressLabel(targetPath string) string {
+	return fmt.Sprintf("  └─ pushing file %q to instance", targetPath)
 }
 
 func (w *progressWriter) Write(p []byte) (int, error) {

@@ -34,15 +34,26 @@ type Resource struct {
 
 // InstanceFields captures the fields specific to Incus instances.
 type InstanceFields struct {
-	Image     string   `yaml:"image,omitempty" json:"image,omitempty"`
-	VM        BoolVal  `yaml:"vm,omitempty" json:"vm,omitempty"`
-	Empty     bool     `yaml:"empty,omitempty" json:"empty,omitempty"`
-	Ephemeral bool     `yaml:"ephemeral,omitempty" json:"ephemeral,omitempty"`
-	Profiles  []string `yaml:"profiles,omitempty" json:"profiles,omitempty"`
-	Storage   string   `yaml:"storage,omitempty" json:"storage,omitempty"`
-	Network   string   `yaml:"network,omitempty" json:"network,omitempty"`
-	Target    string   `yaml:"target,omitempty" json:"target,omitempty"`
-	After     []string `yaml:"apply.after,omitempty" json:"apply.after,omitempty"`
+	Image     string               `yaml:"image,omitempty" json:"image,omitempty"`
+	VM        BoolVal              `yaml:"vm,omitempty" json:"vm,omitempty"`
+	Empty     bool                 `yaml:"empty,omitempty" json:"empty,omitempty"`
+	Ephemeral bool                 `yaml:"ephemeral,omitempty" json:"ephemeral,omitempty"`
+	Profiles  []string             `yaml:"profiles,omitempty" json:"profiles,omitempty"`
+	Storage   string               `yaml:"storage,omitempty" json:"storage,omitempty"`
+	Network   string               `yaml:"network,omitempty" json:"network,omitempty"`
+	Target    string               `yaml:"target,omitempty" json:"target,omitempty"`
+	After     []string             `yaml:"apply.after,omitempty" json:"apply.after,omitempty"`
+	Files     []InstanceFileFields `yaml:"files,omitempty" json:"files,omitempty"`
+}
+
+type InstanceFileFields struct {
+	Content           string `yaml:"content,omitempty" json:"content,omitempty"`
+	SourcePath        string `yaml:"sourcePath,omitempty" json:"sourcePath,omitempty"`
+	TargetPath        string `yaml:"targetPath,omitempty" json:"targetPath,omitempty"`
+	UID               int    `yaml:"uid,omitempty" json:"uid,omitempty"`
+	GID               int    `yaml:"gid,omitempty" json:"gid,omitempty"`
+	Mode              string `yaml:"mode,omitempty" json:"mode,omitempty"`
+	CreateDirectories bool   `yaml:"createDirectories,omitempty" json:"createDirectories,omitempty"`
 }
 
 // StoragePoolFields captures the fields specific to storage pools.

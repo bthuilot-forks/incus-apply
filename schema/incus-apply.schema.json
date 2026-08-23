@@ -103,6 +103,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -270,6 +299,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -425,6 +483,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -579,6 +666,35 @@
               },
               "ephemeral": {
                 "type": "boolean"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
               },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
@@ -736,6 +852,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -890,6 +1035,35 @@
               },
               "ephemeral": {
                 "type": "boolean"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
               },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
@@ -1046,6 +1220,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -1200,6 +1403,35 @@
               },
               "ephemeral": {
                 "type": "boolean"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
               },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
@@ -1364,6 +1596,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -1526,6 +1787,35 @@
               },
               "ephemeral": {
                 "type": "boolean"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
               },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
@@ -1691,6 +1981,35 @@
               "ephemeral": {
                 "type": "boolean"
               },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",
                 "type": "string"
@@ -1845,6 +2164,35 @@
               },
               "ephemeral": {
                 "type": "boolean"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "createDirectories": {
+                      "type": "boolean"
+                    },
+                    "gid": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "sourcePath": {
+                      "type": "string"
+                    },
+                    "targetPath": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "integer"
+                    }
+                  }
+                }
               },
               "image": {
                 "description": "Image source for instances (e.g., images:debian/12, docker:caddy)",

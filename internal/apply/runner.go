@@ -99,6 +99,10 @@ func (r *runner) finishCreatedInstance(res *config.Resource, resourceID string, 
 		return nil
 	}
 
+	if err := r.client.PushFiles(res); err != nil {
+		return r.result.recordError(r.opts.FailFast, resourceID, "file push", err)
+	}
+
 	if !r.opts.Launch && !hasCloudInit(res) {
 		return nil
 	}

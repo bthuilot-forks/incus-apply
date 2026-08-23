@@ -24,6 +24,7 @@ type fakeClient struct {
 	stopErr        map[string]error
 	waitErr        map[string]error
 	cloudInitErr   map[string]error
+	pushFilesErr   map[string]error
 	createCalls    []string
 	deleteCalls    []string
 	startCalls     []string
@@ -31,6 +32,7 @@ type fakeClient struct {
 	waitCalls      []string
 	updateCalls    []string
 	cloudInitCalls []string
+	pushFilesCalls []string
 }
 
 func newFakeClient() *fakeClient {
@@ -47,6 +49,7 @@ func newFakeClient() *fakeClient {
 		stopErr:      map[string]error{},
 		waitErr:      map[string]error{},
 		cloudInitErr: map[string]error{},
+		pushFilesErr: map[string]error{},
 	}
 }
 
@@ -112,6 +115,12 @@ func (c *fakeClient) WaitCloudInit(res *config.Resource) *incus.Result {
 	key := formatResourceID(res)
 	c.cloudInitCalls = append(c.cloudInitCalls, key)
 	return &incus.Result{Error: c.cloudInitErr[key]}
+}
+
+func (c *fakeClient) PushFiles(res *config.Resource) error {
+	key := formatResourceID(res)
+	c.pushFilesCalls = append(c.pushFilesCalls, key)
+	return c.pushFilesErr[key]
 }
 
 type captureRenderer struct {

@@ -43,6 +43,10 @@ type Client interface {
 
 	// WaitCloudInit waits for cloud-init to finish inside the instance.
 	WaitCloudInit(res *config.Resource) *Result
+
+	// PushFiles will push the files configured in
+	// [config.InstanceFields.Files] to the instance
+	PushFiles(res *config.Resource) error
 }
 
 type client struct {
