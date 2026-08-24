@@ -94,7 +94,7 @@ func resolveAndInterpolate(results []*config.FileResult) ([]*config.Resource, er
 			if !v.Global {
 				continue
 			}
-			resolved, err := config.ResolveVars(*v)
+			resolved, err := config.ResolveVars(*v, nil)
 			if err != nil {
 				return nil, fmt.Errorf("resolving global vars in %s: %w", r.SourceFile, err)
 			}
@@ -116,7 +116,7 @@ func resolveAndInterpolate(results []*config.FileResult) ([]*config.Resource, er
 			if v.Global {
 				continue
 			}
-			resolved, err := config.ResolveVars(*v)
+			resolved, err := config.ResolveVars(*v, fileEnv)
 			if err != nil {
 				return nil, fmt.Errorf("resolving vars in %s: %w", r.SourceFile, err)
 			}

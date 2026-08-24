@@ -19,8 +19,11 @@ import (
 //
 // Within this function, shell environment variables may be referenced
 // via $VAR / ${VAR} syntax in files paths and in vars values.
-func ResolveVars(v Vars) (map[string]string, error) {
+func ResolveVars(v Vars, baseEnv map[string]string) (map[string]string, error) {
 	shellEnv := shellEnvironment()
+	for k, v := range baseEnv {
+		shellEnv[k] = v
+	}
 	merged := map[string]string{}
 
 	sourceDir := ""
@@ -58,7 +61,7 @@ func ResolveVars(v Vars) (map[string]string, error) {
 
 	// Computed entries: resolved last so they always win
 	for key, entry := range v.Computed {
-		val, err := resolveDynamicEntry(entry, sourceDir)
+		val, err := resolveDynamicEntry(entry, sourceDir, shellEnv)
 		if err != nil {
 			return nil, fmt.Errorf("resolving computed var %q: %w", key, err)
 		}
@@ -72,7 +75,7 @@ func ResolveVars(v Vars) (map[string]string, error) {
 // applies any requested output format transformation.
 // sourceDir is the directory of the vars document; relative File paths are
 // resolved against it. An empty sourceDir leaves relative paths as-is.
-func resolveDynamicEntry(entry DynamicEntry, sourceDir string) (string, error) {
+func resolveDynamicEntry(entry DynamicEntry, sourceDir string, env map[string]string) (string, error) {
 	var raw string
 	switch {
 	case entry.File != "":
@@ -86,19 +89,28 @@ func resolveDynamicEntry(entry DynamicEntry, sourceDir string) (string, error) {
 		}
 		raw = strings.TrimRight(string(data), "\n")
 	case entry.Incus != "":
-		args, err := validateIncusCommand(entry.Incus)
+		incusCmd, err := Interpolate([]byte(entry.Incus), env)
+		if err != nil {
+			return "", fmt.Errorf("interpolating incus command: %w", err)
+		}
+		args, err := validateIncusCommand(string(incusCmd))
 		if err != nil {
 			return "", err
 		}
 		out, err := exec.Command("incus", args...).Output()
 		if err != nil {
-			return "", fmt.Errorf("running incus %s: %w", entry.Incus, err)
+			return "", fmt.Errorf("running incus %s: %w", incusCmd, err)
 		}
 		raw = strings.TrimRight(string(out), "\n")
 	default:
 		return "", fmt.Errorf("computed entry has no source processor (file, incus)")
 	}
-	return applyDynamicFormat(raw, entry.Format)
+
+	interpolated, err := Interpolate([]byte(raw), env)
+	if err != nil {
+		return "", fmt.Errorf("interpolating: %w", err)
+	}
+	return applyDynamicFormat(string(interpolated), entry.Format)
 }
 
 // allowedIncusPatterns defines the commands permitted in computed.incus entries.

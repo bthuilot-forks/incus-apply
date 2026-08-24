@@ -9,7 +9,7 @@ import (
 func TestResolveVars_envFile(t *testing.T) {
 	envFile := writeTempEnv(t, "FOO=bar\nBAZ=qux\n")
 
-	got, err := ResolveVars(Vars{Files: []string{envFile}})
+	got, err := ResolveVars(Vars{Files: []string{envFile}}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -31,7 +31,7 @@ func TestResolveVars_envFileRelativeToSourceFile(t *testing.T) {
 	got, err := ResolveVars(Vars{
 		SourceFile: sourceFile,
 		Files:      []string{"secrets.env"},
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +44,7 @@ func TestResolveVars_multipleEnvFilesLaterOverrides(t *testing.T) {
 	fileA := writeTempEnv(t, "KEY=from_a\nONLY_A=yes\n")
 	fileB := writeTempEnv(t, "KEY=from_b\nONLY_B=yes\n")
 
-	got, err := ResolveVars(Vars{Files: []string{fileA, fileB}})
+	got, err := ResolveVars(Vars{Files: []string{fileA, fileB}}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -62,7 +62,7 @@ func TestResolveVars_inlineVarsOverrideEnvFile(t *testing.T) {
 	got, err := ResolveVars(Vars{
 		Files: []string{envFile},
 		Vars:  map[string]string{"KEY": "from_vars"},
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -76,7 +76,7 @@ func TestResolveVars_shellEnvInVarsValues(t *testing.T) {
 
 	got, err := ResolveVars(Vars{
 		Vars: map[string]string{"DB_PASS": "${MY_SECRET}"},
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +86,7 @@ func TestResolveVars_shellEnvInVarsValues(t *testing.T) {
 }
 
 func TestResolveVars_missingEnvFile(t *testing.T) {
-	_, err := ResolveVars(Vars{Files: []string{"/nonexistent/path/.env"}})
+	_, err := ResolveVars(Vars{Files: []string{"/nonexistent/path/.env"}}, nil)
 	if err == nil {
 		t.Fatal("expected error for missing env file, got nil")
 	}
@@ -115,7 +115,7 @@ func TestResolveVars_computedFile(t *testing.T) {
 		Computed: map[string]DynamicEntry{
 			"CERT": {File: tmp},
 		},
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -138,7 +138,7 @@ func TestResolveVars_computedFileRelativeToSourceFile(t *testing.T) {
 		Computed: map[string]DynamicEntry{
 			"CERT": {File: "cert.pem"},
 		},
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -157,7 +157,7 @@ func TestResolveVars_computedFileBase64(t *testing.T) {
 		Computed: map[string]DynamicEntry{
 			"CERT_B64": {File: tmp, Format: "base64"},
 		},
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -172,7 +172,7 @@ func TestResolveVars_computedMissingFile(t *testing.T) {
 		Computed: map[string]DynamicEntry{
 			"X": {File: "/nonexistent/file.txt"},
 		},
-	})
+	}, nil)
 	if err == nil {
 		t.Fatal("expected error for missing dynamic file, got nil")
 	}
@@ -183,7 +183,7 @@ func TestResolveVars_computedNoSource(t *testing.T) {
 		Computed: map[string]DynamicEntry{
 			"X": {Format: "base64"},
 		},
-	})
+	}, nil)
 	if err == nil {
 		t.Fatal("expected error for dynamic entry with no source, got nil")
 	}
@@ -198,7 +198,7 @@ func TestResolveVars_computedUnsupportedFormat(t *testing.T) {
 		Computed: map[string]DynamicEntry{
 			"X": {File: tmp, Format: "hex"},
 		},
-	})
+	}, nil)
 	if err == nil {
 		t.Fatal("expected error for unsupported format, got nil")
 	}
@@ -256,4 +256,36 @@ func TestValidateIncusCommand(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestResolveVars_staticContent(t *testing.T) {
+	got, err := ResolveVars(Vars{
+		Computed: map[string]DynamicEntry{
+			"STATIC_CONTENT": {Content: "test"},
+		},
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// base64("MYCERT") = "TVlDRVJU"
+	if got["STATIC_CONTENT"] != "test" {
+		t.Errorf("STATIC_CONTENT = %q, want %q", got["STATIC_CONTENT"], "test")
+	}
+
+}
+
+func TestResolveVars_staticContentB64(t *testing.T) {
+	got, err := ResolveVars(Vars{
+		Computed: map[string]DynamicEntry{
+			"STATIC_CONTENT_B64": {Content: "test", Format: "base64"},
+		},
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// base64("test") = "dGVzdA=="
+	if got["STATIC_CONTENT_B64"] != "dGVzdA==" {
+		t.Errorf("STATIC_CONTENT_B64 = %q, want %q", got["STATIC_CONTENT_B64"], "dGVzdA==")
+	}
+
 }
