@@ -199,12 +199,13 @@ type Vars struct {
 }
 
 // DynamicEntry defines how to resolve a single dynamic variable.
-// Exactly one source processor (File, Incus) must be set.
+// Exactly one source processor (File, Incus, Content) must be set.
 // Format is applied to the raw output after resolution.
 type DynamicEntry struct {
-	File   string `yaml:"file,omitempty"`   // read the file at this path as the value
-	Incus  string `yaml:"incus,omitempty"`  // run: incus <args> and use stdout as the value
-	Format string `yaml:"format,omitempty"` // output format: "" (raw) or "base64"
+	Content string `yaml:"content,omitempty"` // static content, useful for just convert to base64
+	File    string `yaml:"file,omitempty"`    // read the file at this path as the value
+	Incus   string `yaml:"incus,omitempty"`   // run: incus <args> and use stdout as the value
+	Format  string `yaml:"format,omitempty"`  // output format: "" (raw) or "base64"
 }
 
 // ValidationError represents a field-level configuration validation error.

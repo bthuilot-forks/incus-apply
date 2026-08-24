@@ -78,6 +78,8 @@ func ResolveVars(v Vars, baseEnv map[string]string) (map[string]string, error) {
 func resolveDynamicEntry(entry DynamicEntry, sourceDir string, env map[string]string) (string, error) {
 	var raw string
 	switch {
+	case entry.Content != "":
+		raw = entry.Content
 	case entry.File != "":
 		path := entry.File
 		if sourceDir != "" && !filepath.IsAbs(path) {
