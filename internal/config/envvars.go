@@ -127,6 +127,9 @@ var allowedIncusPatterns = []incusPattern{
 	{matchFn: matchRemoteGet},
 	// incus config get <key>   — exactly one extra safe argument required
 	{matchFn: matchConfigGet},
+	// incus network get <key>  - exactly two extra safe argument required
+	// first is the name of the network and the second is the config to get
+	{matchFn: matchNetworkGet},
 }
 
 type incusPattern struct {
@@ -149,6 +152,17 @@ func matchConfigGet(tokens []string) ([]string, bool) {
 		tokens[0] == "config" &&
 		tokens[1] == "get" &&
 		isSafeArg(tokens[2]) {
+		return tokens, true
+	}
+	return nil, false
+}
+
+func matchNetworkGet(tokens []string) ([]string, bool) {
+	if len(tokens) == 4 &&
+		tokens[0] == "network" &&
+		tokens[1] == "get" &&
+		isSafeArg(tokens[2]) &&
+		isSafeArg(tokens[3]) {
 		return tokens, true
 	}
 	return nil, false
